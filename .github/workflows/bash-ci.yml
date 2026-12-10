@@ -1,0 +1,19 @@
+name: Bash Script CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.sh']
+
+permissions:
+  contents: read
+
+jobs:
+  ci-bash:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Check scripts with ShellCheck
+        run: find . -type f -name '*.sh' -print0 | xargs -0 -r shellcheck
