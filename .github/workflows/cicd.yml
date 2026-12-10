@@ -3,8 +3,7 @@ name: HTML CI/CD Pipeline
 on:
   push:
     branches: [main]
-    paths: 
-        - '**.html'
+    paths: ['**.html']
 
 permissions:
   contents: read
